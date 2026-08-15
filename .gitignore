@@ -1,0 +1,5 @@
+DataSet/
+static/uploads/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc

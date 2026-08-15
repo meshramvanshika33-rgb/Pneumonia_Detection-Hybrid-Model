@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pneumonia Detection Model</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            🫁 Pneumonia Detection Model
+        </div>
+
+        <div class="nav-tag">
+            AI Medical Analysis
+        </div>
+    </nav>
+
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <p class="small-title">AI-POWERED CHEST X-RAY ANALYSIS</p>
+
+                <h1>
+                    Pneumonia Detection<br>
+                    <span>Model</span>
+                </h1>
+
+                <p class="description">
+                    Upload a chest X-ray image and let our deep learning
+                    model analyze it for pneumonia classification.
+                </p>
+
+                <div class="model-info">
+                    <div>
+                        <strong>ResNet50</strong>
+                        <small>Feature Learning</small>
+                    </div>
+
+                    <div class="plus">+</div>
+
+                    <div>
+                        <strong>DenseNet121</strong>
+                        <small>Feature Learning</small>
+                    </div>
+
+                    <div class="plus">→</div>
+
+                    <div>
+                        <strong>Hybrid Model</strong>
+                        <small>Final Prediction</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="upload-card">
+
+                <div class="upload-icon">
+                    🩻
+                </div>
+
+                <h2>Upload Chest X-Ray</h2>
+
+                <p>
+                    Select a chest X-ray image to begin analysis
+                </p>
+
+                <form action="/predict" method="POST" enctype="multipart/form-data">
+
+                    <label for="file" class="upload-box">
+
+                        <span class="upload-symbol">＋</span>
+
+                        <span id="file-text">
+                            Choose X-Ray Image
+                        </span>
+
+                        <small>
+                            JPG, JPEG or PNG
+                        </small>
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="file"
+                        name="file"
+                        accept=".jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <button type="submit" class="predict-btn">
+                        🔍 Analyze X-Ray
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <section class="features">
+
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Deep Learning</h3>
+                <p>
+                    Uses advanced CNN architectures for image feature extraction.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Hybrid Architecture</h3>
+                <p>
+                    Combines ResNet50 and DenseNet121 feature representations.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Image Classification</h3>
+                <p>
+                    Classifies chest X-rays into NORMAL or PNEUMONIA.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>
+            Pneumonia Detection Model • Deep Learning Project
+        </p>
+    </footer>
+
+
+    <script>
+        const fileInput = document.getElementById("file");
+        const fileText = document.getElementById("file-text");
+
+        fileInput.addEventListener("change", function () {
+
+            if (this.files.length > 0) {
+                fileText.textContent = this.files[0].name;
+            }
+
+        });
+    </script>
+
+</body>
+</html>

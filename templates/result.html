@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result | Pneumonia Detection Model</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            🫁 Pneumonia Detection Model
+        </div>
+
+        <div class="nav-tag">
+            AI Medical Analysis
+        </div>
+    </nav>
+
+
+    <main class="result-container">
+
+        <div class="result-card">
+
+            <p class="small-title">
+                AI-POWERED CHEST X-RAY ANALYSIS
+            </p>
+
+            <h1>Prediction Result</h1>
+
+
+            <div class="result-image">
+                <img src="{{ url_for('static', filename=image_path) }}"
+                     alt="Uploaded Chest X-Ray">
+            </div>
+
+
+            {% if result == "PNEUMONIA" %}
+
+                <div class="result-status pneumonia">
+                    ⚠️
+                    <h2>PNEUMONIA DETECTED</h2>
+                    <p>
+                        The model classified the uploaded X-ray
+                        as Pneumonia.
+                    </p>
+                </div>
+
+            {% else %}
+
+                <div class="result-status normal">
+                    ✓
+                    <h2>NORMAL</h2>
+                    <p>
+                        The model classified the uploaded X-ray
+                        as Normal.
+                    </p>
+                </div>
+
+            {% endif %}
+
+
+            <div class="confidence-box">
+
+                <span>Prediction Confidence</span>
+
+                <strong>{{ confidence }}%</strong>
+
+            </div>
+
+
+            <a href="/" class="back-btn">
+                ← Analyze Another X-Ray
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>
+            Pneumonia Detection Model • Deep Learning Project
+        </p>
+    </footer>
+
+</body>
+</html>
