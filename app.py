@@ -3,7 +3,7 @@ import os
 import numpy as np
 
 from werkzeug.utils import secure_filename
-from tensorflow.keras.models import load_model
+import tensorflow as tf
 from tensorflow.keras.preprocessing import image
 
 
@@ -15,17 +15,21 @@ app = Flask(__name__)
 
 
 # ==========================================
-# LOAD FINAL HYBRID MODEL
+# LOAD TFLITE MODEL
 # ==========================================
 
-MODEL_PATH = "final_hybrid_model.keras"
+MODEL_PATH = "final_hybrid_model.tflite"
 
-hybrid_model_new = load_model(
-    MODEL_PATH,
-    compile=False
+interpreter = tf.lite.Interpreter(
+    model_path=MODEL_PATH
 )
 
-print("Final Hybrid Model Loaded Successfully!")
+interpreter.allocate_tensors()
+
+input_details = interpreter.get_input_details()
+output_details = interpreter.get_output_details()
+
+print("TFLite Hybrid Model Loaded Successfully!")
 
 
 # ==========================================
@@ -57,6 +61,7 @@ def predict():
     # Secure filename
     filename = secure_filename(file.filename)
 
+
     # ==========================================
     # SAVE UPLOADED IMAGE
     # ==========================================
@@ -81,7 +86,7 @@ def predict():
 
     # ==========================================
     # IMAGE PREPROCESSING
-    # SAME AS NOTEBOOK
+    # SAME AS TRAINING/TESTING
     # ==========================================
 
     img = image.load_img(
@@ -97,18 +102,26 @@ def predict():
         axis=0
     )
 
-    # IMPORTANT:
-    # Training/Test generator uses rescale=1./255
+    # Same preprocessing used during training
     img_array = img_array / 255.0
 
+    # Convert to float32
+    img_array = img_array.astype(np.float32)
+
 
     # ==========================================
-    # PREDICTION
+    # TFLITE PREDICTION
     # ==========================================
 
-    prediction = hybrid_model_new.predict(
-        img_array,
-        verbose=0
+    interpreter.set_tensor(
+        input_details[0]["index"],
+        img_array
+    )
+
+    interpreter.invoke()
+
+    prediction = interpreter.get_tensor(
+        output_details[0]["index"]
     )
 
     score = float(
